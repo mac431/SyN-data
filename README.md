@@ -1,14 +1,10 @@
-# SyN — datos de la alianza
+# [SyN] Alliance Stats
 
-Escaneos de la alianza [SyN] en Last Z hechos con Macarrfarm, para la evaluación de la fusión HALO × SyN.
+Arena power, daily VS and tournament points of every [SyN] member (Last Z, state 727).
 
-## 2026-12-05
-- `syn_resumen.csv`: los 100 miembros de SyN con rango, poder de arena (M), VS diario de lunes a sábado, total lunes–viernes, total semana, días con puntos y ranking del torneo.
-- `halo_syn_ranking.csv`: ranking combinado HALO + SyN (199 jugadores). Puntuación = 50 % arena + 50 % VS lunes–viernes (percentiles). Incluye VS del sábado y torneo (solo SyN) como columnas aparte.
+**Page:** https://mac431.github.io/SyN-data/
 
-Notas:
-- El sábado de SyN se escaneó en curso (~8 p. m.).
-- xlLoyalty estuvo en HALO esa semana (por eso 0 de VS lunes–viernes en SyN).
-- Lyusien no aparece en el ranking del torneo de SyN.
-- cesday1 (lunes) y ANYA ッ (viernes, ~7.75M) tienen valores incompletos o aproximados.
-- Los datos de HALO salen de mac431/HALO (merger/halo.csv).
+## Data
+- `2026-12-05/syn_resumen.csv`: all 100 members with rank, arena power (M), daily VS Monday–Saturday, Mon–Fri total, week total, days with points and tournament points.
+
+Notes: Saturday was read while the day was still running; a few values are missing or approximate (cesday1 on Monday, ANYA ッ on Friday).
