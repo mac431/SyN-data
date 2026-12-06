@@ -4,130 +4,192 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>[SyN] Alliance Stats</title>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#080F1C">
+<title>[SyN] Command · Alliance Stats</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1220;--panel:#121c2e;--panel2:#18253b;--edge:#24364f;--cyan:#38c6e8;--cyan2:#1fa3c7;--ice:#9fdcf0;--gold:#f0c45a;--green:#45d08b;--red:#ff6b6b;--txt:#e6eef7;--mut:#8aa0b8}
+:root{--bg:#080F1C;--panel:#111E30;--panel2:#162740;--edge:#243B53;--cyan:#22D3EE;--blue:#3B82F6;--txt:#E2EAF4;--mut:#8AA0B8;--gold:#F5C451;--silver:#C9D3DE;--bronze:#D08A4E;--red:#F87171}
 *{box-sizing:border-box}
-body{margin:0;color:var(--txt);font-family:'Barlow Condensed',sans-serif;font-size:15px;background:radial-gradient(ellipse 1000px 420px at 50% -120px,#0f4a63 0%,#0c2a40 40%,var(--bg) 75%) no-repeat,var(--bg)}
-.wrap{max-width:1150px;margin:0 auto;padding:18px 12px 60px}
-header{display:flex;align-items:center;gap:14px}
-.logo{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),#1b5d8f);display:flex;align-items:center;justify-content:center;font-family:Rajdhani;font-weight:700;font-size:22px;color:#06121f;box-shadow:0 0 24px #38c6e855}
-header .tag{font-family:Rajdhani;font-size:12px;letter-spacing:3px;color:var(--ice)}
-header h1{font-family:Rajdhani;font-weight:700;font-size:30px;letter-spacing:2px;margin:0;line-height:1}
-header p{margin:2px 0 0;color:var(--mut);font-size:14px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
-.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--edge);border-radius:12px;padding:12px;position:relative;overflow:hidden}
-.card::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cyan)}
-.card b{display:block;font-family:Rajdhani;font-weight:700;font-size:26px;color:var(--ice)}
-.card span{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:1.5px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
-.chip{font-family:Rajdhani;font-weight:600;font-size:14px;letter-spacing:1px;background:var(--panel2);color:var(--txt);border:1px solid var(--edge);border-radius:8px;padding:6px 12px;cursor:pointer}
-.chip.on{background:var(--cyan2);border-color:var(--cyan);color:#04111c}
-input{flex:1;min-width:180px;background:var(--panel);border:1px solid var(--edge);color:var(--txt);border-radius:8px;padding:8px 12px;font-family:inherit;font-size:15px}
-input:focus{outline:1px solid var(--cyan)}
-.note{background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:14px;color:#cfdbe7;margin:12px 0;line-height:1.5}
-.tblwrap{overflow-x:auto;background:var(--panel);border:1px solid var(--edge);border-radius:12px}
-table{width:100%;border-collapse:collapse}
-th{position:sticky;top:0;background:#0e1828;font-family:Rajdhani;font-weight:600;letter-spacing:1px;color:var(--mut);text-align:right;padding:9px 7px;border-bottom:1px solid var(--edge);cursor:pointer;white-space:nowrap;font-size:13px}
-th.l,td.l{text-align:left}
-th.s{color:var(--cyan)}
-td{padding:7px;border-bottom:1px solid #1a2840;text-align:right;white-space:nowrap}
-tbody tr:hover td{background:#16243a}
-td.name{max-width:190px;overflow:hidden;text-overflow:ellipsis;font-weight:600}
-td.pos{color:var(--mut);font-family:Rajdhani}
-.rk{font-family:Rajdhani;font-weight:700;font-size:12px;padding:1px 7px;border-radius:6px;background:#1b2b44;color:var(--ice)}
-.rk.R5{background:#4a3a12;color:var(--gold)}.rk.R4{background:#123a4a;color:var(--cyan)}
-.zero{color:var(--red)}
-.mut{color:var(--mut)}
-.hi{color:var(--green);font-weight:600}
-.days{display:inline-flex;gap:2px}
-.days i{width:7px;height:12px;border-radius:2px;background:#24364f;display:inline-block}
-.days i.y{background:var(--green)}
-.flag{font-size:11px;color:var(--mut);margin-left:5px;font-weight:400}
-.meter{display:inline-block;width:60px;height:6px;background:#1b2b44;border-radius:3px;margin-left:6px;vertical-align:middle;overflow:hidden}
-.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan2),var(--ice))}
-footer{color:var(--mut);font-size:13px;margin-top:14px;line-height:1.6}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--txt);font:15px/1.4 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;
+ background:
+  linear-gradient(rgba(34,211,238,.035) 1px,transparent 1px) 0 0/28px 28px,
+  linear-gradient(90deg,rgba(34,211,238,.035) 1px,transparent 1px) 0 0/28px 28px,
+  radial-gradient(ellipse 900px 380px at 50% -120px,#0E3A55 0%,#0A1C30 45%,var(--bg) 75%) no-repeat,var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding:16px 12px 70px}
+.num,.h{font-family:Rajdhani,sans-serif;font-weight:700}
+header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.logo{width:52px;height:52px;flex:none}
+header .tag{font:600 11px Rajdhani;letter-spacing:3px;color:var(--cyan)}
+header h1{font:700 26px/1 Rajdhani;letter-spacing:1.5px;margin:2px 0}
+header p{margin:0;color:var(--mut);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kpi{background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:10px 12px}
+.kpi b{display:block;font:700 30px/1.05 Rajdhani;color:#fff}
+.kpi span{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
+.kpi small{display:block;color:var(--mut);font-size:11px;margin-top:2px}
+nav{position:sticky;top:0;z-index:5;background:rgba(8,15,28,.92);backdrop-filter:blur(6px);margin:14px -12px 0;padding:10px 12px;border-bottom:1px solid var(--edge)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tab{min-height:44px;font:700 14px Rajdhani;letter-spacing:1px;background:var(--panel);color:var(--mut);border:1px solid var(--edge);border-radius:8px;cursor:pointer}
+.tab.on{color:#04111c;background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 14px rgba(34,211,238,.35)}
+#q{width:100%;margin-top:8px;min-height:44px;background:var(--panel);border:1px solid var(--edge);color:var(--txt);border-radius:8px;padding:0 12px;font:15px Inter}
+#q:focus{outline:none;border-color:var(--cyan)}
+section{margin-top:16px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 8px}
+.sh h2{font:700 15px Rajdhani;letter-spacing:2px;margin:0;color:var(--cyan)}
+.sh span{font-size:12px;color:var(--mut)}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end}
+.pod{background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:12px 8px;text-align:center;position:relative;overflow:hidden}
+.pod::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c)}
+.pod .medal{width:30px;height:30px;margin:0 auto 6px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 16px Rajdhani;color:#0b1220;background:var(--c)}
+.pod .nm{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod .val{font:700 24px Rajdhani;color:#fff}
+.pod .val small{font-size:13px;color:var(--mut)}
+.pod.p1{padding-top:20px;border-color:#5a4a1e}.pod.p1 .val{font-size:30px}
+.chart{background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:12px}
+.chart svg{display:block;width:100%;height:auto}
+.list{background:var(--panel);border:1px solid var(--edge);border-radius:8px;overflow:hidden}
+.row{display:grid;grid-template-columns:34px 22px 1fr auto;gap:8px;align-items:center;min-height:56px;padding:6px 12px;border-bottom:1px solid #1a2c44;cursor:pointer}
+.row:hover{background:var(--panel2)}
+.pos{font:700 17px Rajdhani;color:var(--mut);text-align:center}
+.pos.g{color:var(--gold)}.pos.s{color:var(--silver)}.pos.b{color:var(--bronze)}
+.who{min-width:0}
+.who .nm{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who .sub{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center}
+.heat{display:inline-flex;gap:2px}
+.heat i{width:10px;height:10px;border-radius:2px;background:#1c2e47;display:inline-block}
+.heat i.miss{background:transparent;border:1px dashed #3a5576}
+.heat i.zero{background:#4a1f26}
+.heat i.prov{outline:1px dashed rgba(255,255,255,.35);outline-offset:-1px}
+.metric{text-align:right}
+.metric b{font:700 20px Rajdhani;color:#fff}
+.metric span{display:block;font-size:11px;color:var(--mut);letter-spacing:.5px}
+.detail{display:none;padding:4px 12px 14px 76px;border-bottom:1px solid #1a2c44;background:#0e1a2b}
+.detail.open{display:block}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 12px}
+.dg div span{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
+.dg div b{font:700 17px Rajdhani}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:10px}
+.days div{background:var(--panel);border:1px solid var(--edge);border-radius:6px;padding:5px 0;text-align:center}
+.days span{display:block;font-size:10px;color:var(--mut)}
+.days b{font:700 14px Rajdhani}
+.zr{color:var(--red)}
+.farm{font-size:10px;padding:1px 6px;border-radius:4px;background:#1c2e47;color:var(--mut)}
+.note{margin-top:16px;background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:13px;color:#c9d6e3;line-height:1.55}
+footer{color:var(--mut);font-size:12px;margin-top:12px}
 footer a{color:var(--cyan)}
-@media(max-width:600px){td,th{font-size:13px;padding:6px 4px}td.name{max-width:115px}.meter{display:none}header h1{font-size:24px}}
+@media(max-width:600px){
+ .kpis{grid-template-columns:1fr 1fr}
+ header h1{font-size:22px}
+ .detail{padding-left:12px}
+ .pod .val{font-size:20px}.pod.p1 .val{font-size:24px}
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="r5" viewBox="0 0 24 24"><path d="M12 2l3 6 6 1-4.5 4.2L17.6 20 12 16.8 6.4 20l1.1-6.8L3 9l6-1z" fill="#F5C451"/></symbol>
+  <symbol id="r4" viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4z M4 12l8 4 8-4 M4 17l8 4 8-4" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  <symbol id="r3" viewBox="0 0 24 24"><path d="M5 6l7 5 7-5 M5 11l7 5 7-5 M5 16l7 5 7-5" fill="none" stroke="#3B82F6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="r2" viewBox="0 0 24 24"><path d="M5 9l7 5 7-5 M5 14l7 5 7-5" fill="none" stroke="#8AA0B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="r1" viewBox="0 0 24 24"><path d="M5 11l7 5 7-5" fill="none" stroke="#5C7290" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ </defs>
+</svg>
 <div class="wrap">
 <header>
-  <div class="logo">SyN</div>
+  <svg class="logo" viewBox="0 0 52 52"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs><path d="M26 2l21 12v24L26 50 5 38V14z" fill="#0E1B2E" stroke="url(#lg)" stroke-width="2.5"/><text x="26" y="31" text-anchor="middle" font-family="Rajdhani,sans-serif" font-weight="700" font-size="15" fill="#E2EAF4">SyN</text></svg>
   <div>
-    <div class="tag">STATE 727 · LAST Z</div>
-    <h1>[SyN] ALLIANCE STATS</h1>
-    <p>Arena power, daily VS and tournament points of every member · Week of Nov 30 – Dec 5, 2026</p>
+    <div class="tag">STATE 727 / LAST Z</div>
+    <h1>SyN COMMAND</h1>
+    <p>Alliance performance · Week Nov 30 – Dec 5, 2026</p>
   </div>
 </header>
 
-<div class="cards" id="cards"></div>
+<div class="kpis" id="kpis"></div>
 
-<div class="bar" id="views">
-  <button class="chip on" data-v="all">ALL STATS</button>
-  <button class="chip" data-v="vs">DAILY VS</button>
-  <button class="chip" data-v="arena">ARENA</button>
-</div>
-<div class="bar"><input id="q" placeholder="Search your name…"></div>
+<nav>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-v="vs">VS</button>
+    <button class="tab" data-v="arena">ARENA</button>
+    <button class="tab" data-v="tour">TOURNEY</button>
+    <button class="tab" data-v="days">DAILY</button>
+  </div>
+  <input id="q" placeholder="Find your player…" autocomplete="off">
+</nav>
 
-<div class="tblwrap"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+<section id="podSec"><div class="sh"><h2 id="podTitle">ELITE PERFORMERS</h2><span id="podSub"></span></div><div class="podium" id="podium"></div></section>
+<section id="chartSec"><div class="sh"><h2>ALLIANCE VS BY DAY</h2><span>total points (M)</span></div><div class="chart" id="chart"></div></section>
+<section><div class="sh"><h2 id="listTitle">WEEKLY RANKING</h2><span id="listSub">tap a player for details</span></div><div class="list" id="list"></div></section>
 
-<div class="note">VS values are in millions (M) from the in-game daily ranking. Saturday* was read while the day was still running. A few values may be missing or approximate (e.g. cesday1 on Monday). Spot a mistake? Tell an R4.</div>
-
-<footer>Tap any column to sort · Data: <a href="2026-12-05/syn_resumen.csv">syn_resumen.csv</a> · Scanned Dec 5, 2026</footer>
+<div class="note">Points come from the in-game daily VS ranking (millions, M). <b>SAT</b> was read while the day was still running (dashed). In the daily squares: dashed outline = not captured, dark red = 0 points. Farm account Macarrfarm is listed but left out of the totals. Spot a mistake? Tell an R4.</div>
+<footer>Data: <a href="2026-12-05/syn_resumen.csv">syn_resumen.csv</a> · Scanned Dec 5, 2026</footer>
 </div>
 
 <script>
 const FILE='2026-12-05/syn_resumen.csv';
-let rows=[], view='all', sortKey='total_lun_vie', sortDir=-1, maxA=1, maxV=1;
+const DAYS=['lunes','martes','miercoles','jueves','viernes','sabado'], DL=['MON','TUE','WED','THU','FRI','SAT'];
+let rows=[], view='vs', open=null;
 const n=v=>v===''||v==null?null:Number(v);
-const M=v=>v==null?'<span class="mut">—</span>':v===0?'<span class="zero">0</span>':(v/1e6).toFixed(1);
+const M=v=>v==null?'—':(v/1e6).toFixed(1);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const med=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2;};
-const DAYS=['lunes','martes','miercoles','jueves','viernes','sabado'];
-const DL=['MON','TUE','WED','THU','FRI','SAT*'];
+const parse=t=>{const L=t.replace(/\r/g,'').trim().split('\n');const h=L[0].split(',');return L.slice(1).map(l=>{const c=l.split(',');const o={};h.forEach((k,i)=>o[k]=c[i]??'');o.farm=o.jugador==='Macarrfarm';return o;});};
+const real=()=>rows.filter(r=>!r.farm);
 
-function parse(t){const L=t.replace(/\r/g,'').trim().split('\n');const h=L[0].split(',');return L.slice(1).map(l=>{const c=l.split(',');const o={};h.forEach((k,i)=>o[k]=c[i]??'');return o;});}
-
-const C={
- pos:{l:'#',nosort:1,cls:'pos',f:(r,i)=>i+1},
- name:{k:'jugador',l:'PLAYER',cls:'l name',f:r=>esc(r.jugador)+(r.jugador==='Macarrfarm'?'<span class="flag">farm</span>':'')},
- rank:{k:'rango',l:'RANK',cls:'l',f:r=>'<span class="rk '+r.rango+'">'+r.rango+'</span>'},
- arena:{k:'arena_M',l:'ARENA (M)',num:1,f:r=>Number(r.arena_M).toFixed(1)+(view==='arena'?'<span class="meter"><i style="width:'+(100*n(r.arena_M)/maxA).toFixed(0)+'%"></i></span>':'')},
- tot:{k:'total_lun_vie',l:'VS MON–FRI',num:1,s:1,f:r=>M(n(r.total_lun_vie))+(view!=='all'?'<span class="meter"><i style="width:'+(100*(n(r.total_lun_vie)||0)/maxV).toFixed(0)+'%"></i></span>':'')},
- week:{k:'total_semana',l:'VS WEEK',num:1,f:r=>M(n(r.total_semana))},
- act:{k:'dias_con_puntos',l:'ACTIVE',num:1,f:r=>{const d=DAYS.map(k=>n(r[k])>0);return '<span class="days">'+d.map(x=>'<i class="'+(x?'y':'')+'"></i>').join('')+'</span>';}},
- tour:{k:'torneo',l:'TOURNAMENT',num:1,f:r=>M(n(r.torneo))}
+const V={
+ vs:{key:'total_lun_vie',fmt:r=>M(n(r.total_lun_vie)),unit:'M',lab:'VS MON–FRI',title:'WEEKLY RANKING',pod:'TOP VS · MON–FRI'},
+ arena:{key:'arena_M',fmt:r=>Number(r.arena_M).toFixed(1),unit:'M',lab:'ARENA POWER',title:'ARENA RANKING',pod:'TOP ARENA POWER'},
+ tour:{key:'torneo',fmt:r=>M(n(r.torneo)),unit:'M',lab:'TOURNAMENT',title:'TOURNAMENT RANKING',pod:'TOP TOURNAMENT'},
+ days:{key:'total_semana',fmt:r=>M(n(r.total_semana)),unit:'M',lab:'VS MON–SAT',title:'DAILY ACTIVITY',pod:'TOP WEEK · MON–SAT'}
 };
-DAYS.forEach((d,i)=>C[d]={k:d,l:DL[i],num:1,f:r=>M(n(r[d]))});
-
-const VIEWS={
- all:['pos','name','rank','arena','tot','week','act','tour'],
- vs:['pos','name','rank',...DAYS,'tot'],
- arena:['pos','name','rank','arena','tot']
-};
-
-function cards(){
- const R=rows.filter(r=>r.jugador!=='Macarrfarm');
- const ar=R.map(r=>n(r.arena_M)), vs=R.map(r=>n(r.total_lun_vie)||0);
+const val=(r,k)=>{const x=n(r[k]);return x==null?-1:x;};
+const badge=r=>'<svg width="20" height="20"><use href="#'+r.rango.toLowerCase()+'"/></svg>';
+function heat(r,big){
+ const vals=DAYS.map(d=>n(r[d]));const mx=6e7;
+ return '<span class="heat">'+vals.map((v,i)=>{let c='',st='';if(v==null)c='miss';else if(v===0)c='zero';else{const a=Math.min(1,.18+.82*Math.sqrt(v/mx));st='background:rgba(34,211,238,'+a.toFixed(2)+')';}if(i===5)c+=' prov';return '<i class="'+c+'" style="'+st+'" title="'+DL[i]+': '+(v==null?'n/a':M(v)+'M')+'"></i>';}).join('')+'</span>';
+}
+function kpis(){
+ const R=real();
+ const ar=R.reduce((a,r)=>a+n(r.arena_M),0), vs=R.reduce((a,r)=>a+(n(r.total_lun_vie)||0),0);
  const full=R.filter(r=>DAYS.slice(0,5).every(d=>n(r[d])>0)).length;
- const c=[[rows.length,'Members'],[Math.round(ar.reduce((a,b)=>a+b,0)).toLocaleString()+'M','Total arena'],[med(ar).toFixed(1)+'M','Median arena'],[ar.filter(x=>x>=100).length,'Arena 100M+'],[(vs.reduce((a,b)=>a+b,0)/1e9).toFixed(2)+'B','VS Mon–Fri total'],[full,'Scored Mon–Fri']];
- document.getElementById('cards').innerHTML=c.map(x=>'<div class="card"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+ const k=[[R.length,'Members','+1 farm'],[(ar/1000).toFixed(2)+'B','Arena power','median '+med(R.map(r=>n(r.arena_M))).toFixed(1)+'M'],[(vs/1e9).toFixed(2)+'B','VS Mon–Fri','points'],[Math.round(100*full/R.length)+'%','Participation','scored all 5 days']];
+ document.getElementById('kpis').innerHTML=k.map(x=>'<div class="kpi"><b>'+x[0]+'</b><span>'+x[1]+'</span><small>'+x[2]+'</small></div>').join('');
 }
-function render(){
- const cols=VIEWS[view].map(k=>C[k]); const q=document.getElementById('q').value.trim().toLowerCase();
- const cur=cols.find(c=>c.k===sortKey)||C[sortKey==='arena_M'?'arena':'tot'];
- let R=rows.slice().sort((a,b)=>{let x=a[sortKey],y=b[sortKey];if(cur&&cur.num){x=n(x);y=n(y);x=x??-Infinity;y=y??-Infinity;return (x-y)*sortDir;}return String(x).localeCompare(String(y))*sortDir;});
- document.getElementById('th').innerHTML='<tr>'+cols.map(c=>'<th class="'+(c.cls&&c.cls.includes('l')?'l':'')+(c.k===sortKey?' s':'')+'" data-k="'+(c.k||'')+'">'+c.l+(c.k===sortKey?(sortDir<0?' ▼':' ▲'):'')+'</th>').join('')+'</tr>';
- const h=[];R.forEach((r,i)=>{if(q&&!r.jugador.toLowerCase().includes(q))return;h.push('<tr>'+cols.map(c=>'<td class="'+(c.cls||'')+'">'+c.f(r,i)+'</td>').join('')+'</tr>');});
- document.getElementById('tb').innerHTML=h.join('');
- document.querySelectorAll('#th th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(!k)return;const c=Object.values(C).find(c=>c.k===k);if(sortKey===k)sortDir=-sortDir;else{sortKey=k;sortDir=c.num?-1:1;}render();});
+function med(a){a=a.slice().sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2;}
+function sorted(){const k=V[view].key;return real().slice().sort((a,b)=>val(b,k)-val(a,k)).concat(rows.filter(r=>r.farm));}
+function podium(){
+ const v=V[view];const top=sorted().slice(0,3);const order=[1,0,2],cls=['p1','p2','p3'],col=['var(--gold)','var(--silver)','var(--bronze)'];
+ document.getElementById('podTitle').textContent=v.pod;
+ document.getElementById('podium').innerHTML=order.map(i=>{const r=top[i];return '<div class="pod '+cls[i]+'" style="--c:'+col[i]+'"><div class="medal">'+(i+1)+'</div><div class="nm">'+esc(r.jugador)+'</div><div class="val">'+v.fmt(r)+'<small> '+v.unit+'</small></div></div>';}).join('');
 }
-document.querySelectorAll('#views .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#views .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');view=b.dataset.v;sortKey=view==='arena'?'arena_M':'total_lun_vie';sortDir=-1;render();});
-document.getElementById('q').oninput=render;
-fetch(FILE).then(r=>r.text()).then(t=>{rows=parse(t);maxA=Math.max(...rows.map(r=>n(r.arena_M)||0));maxV=Math.max(...rows.map(r=>n(r.total_lun_vie)||0));cards();render();});
+function chart(){
+ const R=real();const tot=DAYS.map(d=>R.reduce((a,r)=>a+(n(r[d])||0),0)/1e6);
+ const W=600,H=190,pad=28,bw=(W-pad*2)/6*0.62,mx=Math.max(...tot);
+ let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Alliance VS by day"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient><pattern id="st" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#22D3EE" opacity=".25"/><line x1="0" y1="0" x2="0" y2="6" stroke="#22D3EE" stroke-width="3" opacity=".7"/></pattern></defs>';
+ tot.forEach((t,i)=>{const x=pad+(W-pad*2)/6*i+((W-pad*2)/6-bw)/2;const h=(H-60)*t/mx;const y=H-26-h;
+  s+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="4" fill="'+(i===5?'url(#st)':'url(#bg)')+'"/>';
+  s+='<text x="'+(x+bw/2)+'" y="'+(y-6)+'" text-anchor="middle" fill="#E2EAF4" font-family="Rajdhani" font-weight="700" font-size="16">'+t.toFixed(0)+'</text>';
+  s+='<text x="'+(x+bw/2)+'" y="'+(H-8)+'" text-anchor="middle" fill="#8AA0B8" font-family="Inter" font-size="12">'+DL[i]+(i===5?'*':'')+'</text>';});
+ document.getElementById('chart').innerHTML=s+'</svg>';
+}
+function list(){
+ const v=V[view];const q=document.getElementById('q').value.trim().toLowerCase();
+ document.getElementById('listTitle').textContent=v.title;
+ const S=sorted();const h=[];
+ S.forEach((r,i)=>{
+  if(q&&!r.jugador.toLowerCase().includes(q))return;
+  const p=r.farm?'—':i+1;const pc=i===0?'g':i===1?'s':i===2?'b':'';
+  const id='d'+i;
+  h.push('<div class="row" data-id="'+id+'"><div class="pos '+(r.farm?'':pc)+'">'+p+'</div><div>'+badge(r)+'</div><div class="who"><div class="nm">'+esc(r.jugador)+(r.farm?' <span class="farm">farm</span>':'')+'</div><div class="sub">'+r.rango+' · '+heat(r)+'</div></div><div class="metric"><b>'+v.fmt(r)+'</b><span>'+v.lab+'</span></div></div>');
+  h.push('<div class="detail'+(open===r.jugador?' open':'')+'" id="'+id+'" data-n="'+esc(r.jugador)+'"><div class="dg"><div><span>Arena</span><b>'+Number(r.arena_M).toFixed(1)+'M</b></div><div><span>VS Mon–Fri</span><b>'+M(n(r.total_lun_vie))+'M</b></div><div><span>Tournament</span><b>'+(r.torneo?M(n(r.torneo))+'M':'—')+'</b></div><div><span>VS Mon–Sat</span><b>'+M(n(r.total_semana))+'M</b></div><div><span>Days active</span><b>'+(r.dias_con_puntos||0)+' / 6</b></div><div><span>Rank</span><b>'+r.rango+'</b></div></div><div class="days">'+DAYS.map((d,j)=>{const x=n(r[d]);return '<div><span>'+DL[j]+(j===5?'*':'')+'</span><b class="'+(x===0?'zr':'')+'">'+(x==null?'—':M(x))+'</b></div>';}).join('')+'</div></div>');
+ });
+ const L=document.getElementById('list');L.innerHTML=h.join('')||'<div class="row" style="cursor:default"><div></div><div></div><div class="who">No player found</div><div></div></div>';
+ L.querySelectorAll('.row[data-id]').forEach(el=>el.onclick=()=>{const d=document.getElementById(el.dataset.id);const was=d.classList.contains('open');L.querySelectorAll('.detail.open').forEach(x=>x.classList.remove('open'));if(!was){d.classList.add('open');open=d.dataset.n;}else open=null;});
+}
+function render(){podium();list();document.getElementById('chartSec').style.display=(view==='vs'||view==='days')?'':'none';}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');view=b.dataset.v;open=null;render();});
+document.getElementById('q').oninput=list;
+fetch(FILE).then(r=>r.text()).then(t=>{rows=parse(t);kpis();chart();render();});
 </script>
 </body>
 </html>
